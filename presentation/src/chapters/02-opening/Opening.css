@@ -1,0 +1,356 @@
+/* ── Opening chapter · CSS prefix: .op- ── */
+
+.op-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─────────────────────────────────────────
+   Shared keyframes
+───────────────────────────────────────── */
+@keyframes op-rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes op-chip-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes op-bar-grow {
+  from { width: 0; }
+  to   { width: var(--pct); }
+}
+
+@keyframes op-draw-circle {
+  from { stroke-dashoffset: 415; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* ─────────────────────────────────────────
+   Step 0 — hook
+───────────────────────────────────────── */
+.op-hook {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  text-align: center;
+  padding: 0 var(--stage-pad-x);
+}
+
+.op-cycle {
+  width: 120px;
+  height: 120px;
+  animation: op-rise 600ms var(--ease-quart) both;
+}
+
+.op-cycle-track {
+  stroke: var(--rule);
+  stroke-width: 2;
+}
+
+.op-cycle-draw {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 415;
+  stroke-dashoffset: 415;
+  transform-origin: center;
+  transform: rotate(-90deg);
+  animation: op-draw-circle 1200ms var(--ease-expo) 300ms both;
+}
+
+.op-cycle-arrow {
+  fill: var(--accent);
+  animation: op-rise 400ms var(--ease-quart) 1400ms both;
+  opacity: 0;
+}
+
+.op-hook-line1 {
+  font-family: var(--font-display-en);
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-mute);
+  letter-spacing: -0.025em;
+  margin: 0;
+  animation: op-rise 700ms var(--ease-quart) 400ms both;
+}
+
+.op-hook-line2 {
+  font-family: var(--font-display-en);
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+  letter-spacing: -0.025em;
+  margin: 0;
+  animation: op-rise 700ms var(--ease-quart) 600ms both;
+}
+
+/* ─────────────────────────────────────────
+   Step 1 — task loop
+───────────────────────────────────────── */
+.op-tasks-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+}
+
+.op-tasks-kicker {
+  margin-bottom: 40px;
+  font-size: 24px;
+}
+
+.op-loop {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.op-loop-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 28px 32px;
+  position: relative;
+}
+
+.op-loop-row--fwd {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--rule);
+  justify-content: space-between;
+}
+
+.op-loop-row--bwd {
+  background: var(--surface);
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+
+.op-task {
+  padding: 14px 24px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface);
+  opacity: 0;
+  animation: op-chip-in 500ms var(--ease-overshoot) both;
+  position: relative;
+}
+
+.op-loop-row--fwd .op-task + .op-task::before,
+.op-loop-row--bwd .op-task + .op-task::before {
+  content: "→";
+  position: absolute;
+  left: -22px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: var(--color-warning);
+  font-weight: 700;
+}
+
+.op-loop-row--bwd .op-task + .op-task::before {
+  content: "←";
+  left: auto;
+  right: -22px;
+}
+
+.op-corner {
+  font-size: 29px;
+  color: var(--color-warning);
+  font-weight: 700;
+  flex-shrink: 0;
+  animation: op-rise 400ms var(--ease-quart) 700ms both;
+  opacity: 0;
+}
+
+.op-loop-caption {
+  margin-top: 28px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  text-align: center;
+  animation: op-rise 500ms var(--ease-quart) 900ms both;
+}
+
+/* ─────────────────────────────────────────
+   Step 2 — reframe
+───────────────────────────────────────── */
+.op-reframe {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 100px;
+}
+
+.op-reframe-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  animation: op-rise 700ms var(--ease-quart) both;
+}
+
+.op-reframe-q {
+  font-family: var(--font-display-en);
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text-mute);
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.op-reframe-a {
+  font-family: var(--font-display-en);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.op-reframe-a em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.op-reframe-right {
+  flex: 0 0 560px;
+  animation: op-rise 700ms var(--ease-quart) 200ms both;
+}
+
+.op-bar-label {
+  margin-bottom: 28px;
+}
+
+.op-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.op-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.op-bar-name {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.op-bar-track {
+  height: 32px;
+  background: var(--surface-3);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.op-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  width: 0;
+  animation: op-bar-grow 1000ms var(--ease-expo) 400ms both;
+}
+
+.op-bar-fill--warn { background: var(--color-warning); }
+.op-bar-fill--pos  { background: var(--color-positive); }
+
+.op-bar-pct {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-mute);
+  letter-spacing: 0.05em;
+}
+
+/* ─────────────────────────────────────────
+   Step 3 — pressure + solution
+───────────────────────────────────────── */
+.op-pressure {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.op-pressure-kicker {
+  margin-bottom: 0;
+}
+
+.op-pressure-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.op-pressure-card {
+  padding: 36px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-top: 3px solid var(--accent);
+  animation: op-rise 600ms var(--ease-quart) both;
+}
+
+.op-pressure-label {
+  font-family: var(--font-display-en);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.op-hk-note {
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--text-mute);
+  line-height: 1.6;
+  margin: 0;
+  animation: op-rise 600ms var(--ease-quart) 350ms both;
+}
+
+.op-solution {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  animation: op-rise 700ms var(--ease-quart) 500ms both;
+}
+
+.op-solution-rule {
+  flex: 0 0 60px;
+}
+
+.op-solution-text {
+  font-family: var(--font-display-en);
+  font-size: 52px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.025em;
+  margin: 0;
+}

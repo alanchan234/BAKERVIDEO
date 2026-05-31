@@ -1,0 +1,467 @@
+/* ── FpaForecasting chapter · CSS prefix: .ff- ── */
+
+.ff-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─────────────────────────────────────────
+   Shared keyframes
+───────────────────────────────────────── */
+@keyframes ff-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ff-slide-in {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes ff-pop {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes ff-bar-grow {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+@keyframes ff-expand {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.ff-kicker {
+  margin-bottom: 0;
+}
+
+/* ─────────────────────────────────────────
+   Step 0 — pain points
+───────────────────────────────────────── */
+.ff-pain-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.ff-pain-head {
+  font-family: var(--font-display-en);
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin: 0;
+  animation: ff-rise 700ms var(--ease-quart) both;
+}
+
+.ff-pain-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.ff-pain-card {
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-top: 3px solid var(--color-warning);
+  animation: ff-pop 500ms var(--ease-overshoot) both;
+}
+
+.ff-pain-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-warning);
+}
+
+.ff-pain-label {
+  font-family: var(--font-display-en);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.ff-pain-sub {
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--text-mute);
+  line-height: 1.5;
+}
+
+/* ─────────────────────────────────────────
+   Step 1 — AI input sources
+───────────────────────────────────────── */
+.ff-inputs-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.ff-inputs-layout {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.ff-sources {
+  flex: 0 0 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ff-source-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  animation: ff-slide-in 400ms var(--ease-quart) both;
+}
+
+.ff-source-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.ff-source-label {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text);
+  flex: 1;
+}
+
+.ff-source-line {
+  flex: 0 0 40px;
+  height: 1px;
+  background: var(--rule);
+  transform-origin: left center;
+  animation: ff-expand 400ms var(--ease-expo) 500ms both;
+}
+
+.ff-funnel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  animation: ff-rise 600ms var(--ease-quart) 600ms both;
+  opacity: 0;
+}
+
+.ff-funnel-node {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 12px var(--accent-soft), 0 0 0 24px var(--accent-glow);
+}
+
+.ff-funnel-label {
+  font-family: var(--font-display-en);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--surface);
+  letter-spacing: -0.02em;
+}
+
+.ff-funnel-arrow {
+  font-size: 32px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.ff-funnel-output {
+  flex: 1;
+  padding: 24px 28px;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+}
+
+.ff-output-label {
+  font-family: var(--font-display-en);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+/* ─────────────────────────────────────────
+   Step 2 — AI signal card
+───────────────────────────────────────── */
+.ff-signal-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.ff-signal-layout {
+  display: flex;
+  align-items: center;
+  gap: 72px;
+}
+
+.ff-signal-card {
+  flex: 0 0 700px;
+  padding: 52px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  animation: ff-pop 600ms var(--ease-overshoot) both;
+}
+
+.ff-signal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ff-signal-tag {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.ff-signal-period {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-faint);
+  letter-spacing: 0.08em;
+}
+
+.ff-signal-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.ff-signal-item {
+  font-family: var(--font-display-en);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text-mute);
+}
+
+.ff-signal-delta {
+  font-family: var(--hero-num-font);
+  font-weight: var(--hero-num-weight);
+  font-size: 96px;
+  line-height: 0.9;
+  color: var(--color-warning);
+  letter-spacing: var(--hero-num-track);
+}
+
+.ff-signal-vs {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--text-faint);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ff-signal-rule {
+  margin: 0;
+}
+
+.ff-signal-drivers {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ff-drivers-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.ff-driver-chips {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ff-driver-chip {
+  padding: 8px 18px;
+  background: var(--surface-3);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.ff-signal-note {
+  font-family: var(--font-display-en);
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--text-mute);
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+  margin: 0;
+  animation: ff-rise 600ms var(--ease-quart) 300ms both;
+  opacity: 0;
+}
+
+.ff-signal-note em {
+  font-style: italic;
+  color: var(--text);
+}
+
+/* ─────────────────────────────────────────
+   Step 3 — human review flow
+───────────────────────────────────────── */
+.ff-flow-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.ff-flow {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.ff-flow-step {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex: 1;
+  opacity: 0;
+  animation: ff-rise 600ms var(--ease-quart) both;
+}
+
+.ff-flow-num {
+  font-family: var(--hero-num-font);
+  font-weight: var(--hero-num-weight);
+  font-size: 56px;
+  line-height: 1;
+  color: var(--accent);
+  letter-spacing: var(--hero-num-track);
+  flex-shrink: 0;
+}
+
+.ff-flow-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ff-flow-title {
+  font-family: var(--font-display-en);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+
+.ff-flow-sub {
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--text-mute);
+  line-height: 1.4;
+}
+
+.ff-flow-arrow {
+  font-size: 28px;
+  color: var(--accent);
+  flex-shrink: 0;
+  padding: 0 16px;
+  font-weight: 700;
+}
+
+.ff-flow-footer {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  animation: ff-rise 600ms var(--ease-quart) 500ms both;
+  opacity: 0;
+}
+
+.ff-footer-accent {
+  flex: 0 0 60px;
+}
+
+.ff-footer-text {
+  font-family: var(--font-display-en);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text-mute);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+/* ─────────────────────────────────────────
+   Step 4 — benefits
+───────────────────────────────────────── */
+.ff-benefits-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.ff-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ff-benefit-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  opacity: 0;
+  animation: ff-rise 500ms var(--ease-quart) both;
+}
+
+.ff-benefit-bar {
+  flex: 0 0 6px;
+  height: 44px;
+  background: var(--color-positive);
+  border-radius: 3px;
+  transform-origin: top center;
+  animation: ff-bar-grow 400ms var(--ease-expo) both;
+}
+
+.ff-benefit-text {
+  font-family: var(--font-display-en);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}

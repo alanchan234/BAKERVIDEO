@@ -1,0 +1,412 @@
+/* ── ComplianceControl chapter · CSS prefix: .cc- ── */
+
+.cc-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes cc-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes cc-slide-in {
+  from { opacity: 0; transform: translateX(-18px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes cc-pop {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.cc-kicker { margin-bottom: 0; }
+
+/* ── Step 0 — intro ── */
+.cc-intro {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+.cc-intro-head {
+  font-family: var(--font-display-en);
+  font-size: 66px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin: 0;
+  animation: cc-rise 700ms var(--ease-quart) both;
+}
+.cc-intro-head em { font-style: italic; color: var(--accent); }
+.cc-intro-causes {
+  display: flex;
+  gap: 20px;
+}
+.cc-cause {
+  flex: 1;
+  padding: 28px 32px;
+  background: var(--surface-3);
+  border-radius: 10px;
+  opacity: 0;
+  animation: cc-rise 500ms var(--ease-quart) both;
+}
+.cc-cause-text {
+  font-family: var(--font-display-en);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-mute);
+  letter-spacing: -0.01em;
+}
+
+/* ── Step 1 — common issues ── */
+.cc-issues-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.cc-issues {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cc-issue {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  opacity: 0;
+  animation: cc-slide-in 450ms var(--ease-quart) both;
+}
+.cc-issue-x {
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  color: var(--color-warning);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+.cc-issue-text {
+  font-family: var(--font-display-en);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+.cc-audit-note {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 26px 32px;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  animation: cc-rise 600ms var(--ease-quart) 500ms both;
+  opacity: 0;
+}
+.cc-audit-tag {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+.cc-audit-text {
+  font-family: var(--font-body);
+  font-size: 19px;
+  color: var(--text-mute);
+  line-height: 1.5;
+}
+
+/* ── Step 2 — AI review inputs ── */
+.cc-review-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+.cc-review-layout {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+}
+.cc-review-inputs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.cc-review-input {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 26px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  opacity: 0;
+  animation: cc-pop 420ms var(--ease-overshoot) both;
+}
+.cc-input-dot {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.cc-input-text {
+  font-family: var(--font-display-en);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.cc-review-engine {
+  flex: 0 0 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cc-engine-node {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 0 0 14px var(--accent-soft);
+  animation: cc-pop 600ms var(--ease-overshoot) 400ms both;
+  opacity: 0;
+}
+.cc-engine-label {
+  font-family: var(--font-display-en);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--surface);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* ── Step 3 — example output ── */
+.cc-output-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.cc-output-card {
+  padding: 48px 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  border-left: 4px solid var(--color-warning);
+  animation: cc-pop 600ms var(--ease-overshoot) both;
+}
+.cc-output-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cc-output-badge {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--surface);
+  background: var(--color-warning);
+  padding: 6px 16px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+.cc-output-meta {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-faint);
+  letter-spacing: 0.08em;
+}
+.cc-output-finding {
+  font-family: var(--font-body);
+  font-size: 28px;
+  color: var(--text);
+  line-height: 1.5;
+  margin: 0;
+}
+.cc-output-finding strong { font-weight: 700; color: var(--color-warning); }
+.cc-output-evidence {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cc-evidence-row {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 18px 24px;
+  border-radius: 8px;
+}
+.cc-evidence-row--have { background: var(--surface-3); }
+.cc-evidence-row--need { background: var(--accent-soft); }
+.cc-evidence-state {
+  flex: 0 0 200px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.cc-evidence-row--need .cc-evidence-state { color: var(--accent); }
+.cc-evidence-val {
+  font-family: var(--font-display-en);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+/* ── Step 4 — evidence pack ── */
+.cc-pack-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.cc-pack-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.cc-pack-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 24px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--color-positive);
+  border-radius: 8px;
+  opacity: 0;
+  animation: cc-pop 420ms var(--ease-overshoot) both;
+}
+.cc-pack-check {
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-positive);
+  color: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+.cc-pack-text {
+  font-family: var(--font-display-en);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.cc-pack-foot {
+  font-family: var(--font-display-en);
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--text-mute);
+  letter-spacing: -0.01em;
+  margin: 0;
+  animation: cc-rise 600ms var(--ease-quart) 600ms both;
+  opacity: 0;
+}
+.cc-pack-foot em { font-style: italic; color: var(--text); font-weight: 700; }
+
+/* ── Step 5 — boundary ── */
+.cc-boundary {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  animation: cc-rise 700ms var(--ease-quart) both;
+}
+.cc-boundary-tag {
+  align-self: flex-start;
+  padding: 8px 20px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.cc-boundary-head {
+  font-family: var(--font-display-en);
+  font-size: 68px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0;
+}
+.cc-boundary-rules {
+  display: flex;
+  gap: 24px;
+}
+.cc-boundary-rule {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 30px;
+  background: var(--surface-3);
+  border-radius: 10px;
+}
+.cc-boundary-x {
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-warning);
+  color: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+}
+.cc-boundary-text {
+  font-family: var(--font-display-en);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+.cc-boundary-close {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.cc-boundary-accent { flex: 0 0 60px; }
+.cc-boundary-final {
+  font-family: var(--font-display-en);
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+  margin: 0;
+}

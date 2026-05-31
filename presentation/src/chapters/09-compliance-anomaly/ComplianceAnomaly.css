@@ -1,0 +1,384 @@
+/* ── ComplianceAnomaly chapter · CSS prefix: .an- ── */
+
+.an-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes an-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes an-pop {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes an-slide-in {
+  from { opacity: 0; transform: translateX(-18px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes an-bar-grow {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+.an-kicker { margin-bottom: 0; }
+
+/* ── Step 0 — fixed rules vs AI ── */
+.an-intro {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+.an-intro-split {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.an-intro-rules, .an-intro-ai {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 36px 44px;
+  border-radius: 12px;
+}
+.an-intro-rules {
+  background: var(--surface-3);
+  animation: an-slide-in 600ms var(--ease-quart) both;
+}
+.an-intro-ai {
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  animation: an-rise 600ms var(--ease-quart) 250ms both;
+  opacity: 0;
+}
+.an-intro-tag {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+.an-intro-tag--accent { color: var(--accent); }
+.an-intro-text {
+  font-family: var(--font-display-en);
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.025em;
+}
+.an-intro-text em { font-style: italic; }
+.an-intro-text--accent em { color: var(--accent); }
+
+/* ── Step 1 — risk chips ── */
+.an-risks-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.an-risks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.an-risk-chip {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 26px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  opacity: 0;
+  animation: an-pop 420ms var(--ease-overshoot) both;
+}
+.an-risk-dot {
+  flex: 0 0 10px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-warning);
+}
+.an-risk-text {
+  font-family: var(--font-display-en);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+/* ── Step 2 — combination ── */
+.an-combo-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.an-combo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.an-combo-single {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  animation: an-rise 500ms var(--ease-quart) both;
+}
+.an-combo-amount {
+  font-family: var(--hero-num-font);
+  font-weight: var(--hero-num-weight);
+  font-size: 56px;
+  color: var(--text);
+  letter-spacing: var(--hero-num-track);
+}
+.an-combo-verdict {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.an-combo-verdict--ok { color: var(--color-positive); }
+.an-combo-plus {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.an-combo-factors {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.an-combo-factor {
+  padding: 16px 26px;
+  background: var(--surface-3);
+  border-left: 3px solid var(--color-warning);
+  border-radius: 0 8px 8px 0;
+  font-family: var(--font-display-en);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  opacity: 0;
+  animation: an-slide-in 450ms var(--ease-quart) both;
+}
+.an-combo-result {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  animation: an-rise 500ms var(--ease-quart) 650ms both;
+  opacity: 0;
+}
+.an-combo-arrow {
+  font-size: 32px;
+  color: var(--color-warning);
+  font-weight: 700;
+}
+.an-combo-flag {
+  font-family: var(--font-display-en);
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--color-warning);
+  letter-spacing: -0.02em;
+}
+.an-combo-foot {
+  font-family: var(--font-display-en);
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--text-mute);
+  letter-spacing: -0.01em;
+  margin: 0;
+  animation: an-rise 500ms var(--ease-quart) 800ms both;
+  opacity: 0;
+}
+.an-combo-foot em { font-style: italic; color: var(--text); font-weight: 700; }
+
+/* ── Step 3 — how it works ── */
+.an-how-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+  align-items: center;
+}
+.an-how-flow {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.an-how-node {
+  padding: 40px 44px;
+  background: var(--surface-3);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation: an-pop 500ms var(--ease-overshoot) both;
+}
+.an-how-node--accent {
+  background: var(--accent-soft);
+  border: 2px solid var(--accent);
+  animation-delay: 200ms;
+}
+.an-how-node--flag {
+  background: var(--color-warning);
+  animation-delay: 400ms;
+}
+.an-how-label {
+  font-family: var(--font-display-en);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+.an-how-label--accent { color: var(--accent); }
+.an-how-label--flag { color: var(--surface); }
+.an-how-arrow {
+  font-size: 36px;
+  color: var(--text-faint);
+  font-weight: 700;
+}
+.an-how-foot {
+  font-family: var(--font-display-en);
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--text-mute);
+  letter-spacing: -0.015em;
+  margin: 0;
+  animation: an-rise 500ms var(--ease-quart) 650ms both;
+  opacity: 0;
+}
+.an-how-foot em { font-style: italic; color: var(--text); font-weight: 700; }
+
+/* ── Step 4 — example flag card ── */
+.an-example-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.an-flag-card {
+  padding: 44px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  border-left: 4px solid var(--color-warning);
+  animation: an-pop 600ms var(--ease-overshoot) both;
+}
+.an-flag-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.an-flag-badge {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--surface);
+  background: var(--color-warning);
+  padding: 6px 16px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+.an-flag-type {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-faint);
+  letter-spacing: 0.08em;
+}
+.an-flag-amount { display: flex; }
+.an-flag-num {
+  font-family: var(--hero-num-font);
+  font-weight: var(--hero-num-weight);
+  font-size: 92px;
+  line-height: 0.9;
+  color: var(--text);
+  letter-spacing: var(--hero-num-track);
+}
+.an-flag-rule { margin: 0; }
+.an-flag-reasons {
+  display: flex;
+  gap: 48px;
+}
+.an-flag-reason {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.an-reason-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.an-reason-val {
+  font-family: var(--font-display-en);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.an-example-foot {
+  font-family: var(--font-display-en);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--text-mute);
+  letter-spacing: -0.01em;
+  margin: 0;
+  animation: an-rise 600ms var(--ease-quart) 300ms both;
+  opacity: 0;
+}
+.an-example-foot strong { color: var(--text); font-weight: 700; }
+
+/* ── Step 5 — benefits ── */
+.an-benefits-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.an-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.an-benefit {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  opacity: 0;
+  animation: an-rise 500ms var(--ease-quart) both;
+}
+.an-benefit-bar {
+  flex: 0 0 6px;
+  height: 46px;
+  background: var(--color-positive);
+  border-radius: 3px;
+  transform-origin: top center;
+  animation: an-bar-grow 400ms var(--ease-expo) both;
+}
+.an-benefit-text {
+  font-family: var(--font-display-en);
+  font-size: 31px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}

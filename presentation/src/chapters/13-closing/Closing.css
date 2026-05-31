@@ -1,0 +1,218 @@
+/* ── Closing chapter · CSS prefix: .cl- ── */
+
+.cl-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes cl-rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes cl-slide-in {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes cl-pop {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes cl-bar-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.cl-kicker { margin-bottom: 0; }
+
+/* ── Steps 0–2 — takeaways with rail ── */
+.cl-takeaway-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 72px;
+}
+.cl-takeaway-rail {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.cl-rail-dot {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--hero-num-font);
+  font-weight: var(--hero-num-weight);
+  font-size: 22px;
+  color: var(--text-faint);
+  letter-spacing: var(--hero-num-track);
+}
+.cl-rail-dot--done {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.cl-rail-dot--active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+  box-shadow: 0 0 0 8px var(--accent-soft);
+}
+.cl-takeaway {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: cl-slide-in 550ms var(--ease-overshoot) both;
+}
+.cl-takeaway-head {
+  font-family: var(--font-display-en);
+  font-size: 64px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0;
+}
+.cl-takeaway-body {
+  font-family: var(--font-body);
+  font-size: 26px;
+  color: var(--text-mute);
+  line-height: 1.55;
+  margin: 0;
+  max-width: 900px;
+}
+
+/* ── Step 3 — journey + use cases ── */
+.cl-journey-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+.cl-journey-head {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.cl-journey-stages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cl-stage {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: cl-rise 450ms var(--ease-quart) both;
+}
+.cl-stage-text {
+  font-family: var(--font-display-en);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+.cl-stage-arrow {
+  font-size: 28px;
+  color: var(--accent);
+  font-weight: 700;
+  padding: 0 12px;
+}
+.cl-usecases {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 40px;
+  border-top: 1px solid var(--rule);
+}
+.cl-usecases-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.cl-usecase-chips {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.cl-usecase-chip {
+  padding: 14px 26px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: var(--r-pill);
+  font-family: var(--font-display-en);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+  opacity: 0;
+  animation: cl-pop 420ms var(--ease-overshoot) both;
+}
+
+/* ── Step 4 — closing statement ── */
+.cl-final {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.cl-final-rule {
+  flex: 0 0 auto;
+  width: 120px;
+  transform-origin: left center;
+  animation: cl-bar-grow 700ms var(--ease-expo) both;
+  margin-bottom: 24px;
+}
+.cl-final-lead {
+  font-family: var(--font-display-en);
+  font-size: 38px;
+  font-weight: 500;
+  color: var(--text-mute);
+  letter-spacing: -0.02em;
+  margin: 0;
+  animation: cl-rise 600ms var(--ease-quart) 200ms both;
+  opacity: 0;
+}
+.cl-final-strike {
+  font-family: var(--font-display-en);
+  font-size: 38px;
+  font-weight: 500;
+  color: var(--text-faint);
+  letter-spacing: -0.02em;
+  text-decoration: line-through;
+  text-decoration-color: var(--accent);
+  margin: 0;
+  animation: cl-rise 600ms var(--ease-quart) 400ms both;
+  opacity: 0;
+}
+.cl-final-head {
+  font-family: var(--font-display-en);
+  font-size: 60px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  margin: 16px 0 0;
+  max-width: 1500px;
+  animation: cl-rise 800ms var(--ease-quart) 650ms both;
+  opacity: 0;
+}
+.cl-final-head em {
+  font-style: italic;
+  color: var(--accent);
+}

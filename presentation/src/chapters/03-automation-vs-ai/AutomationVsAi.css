@@ -1,0 +1,564 @@
+/* ── AutomationVsAi chapter · CSS prefix: .av- ── */
+
+.av-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.av-scene--split {
+  align-items: stretch;
+}
+
+/* ─────────────────────────────────────────
+   Shared keyframes
+───────────────────────────────────────── */
+@keyframes av-rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes av-slide-left {
+  from { opacity: 0; transform: translateX(-28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes av-slide-right {
+  from { opacity: 0; transform: translateX(28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes av-pop {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes av-bar-in {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ─────────────────────────────────────────
+   Step 0 — spectrum
+───────────────────────────────────────── */
+.av-spectrum {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  padding: 0 var(--stage-pad-x);
+}
+
+.av-spec-half {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.av-spec-half--auto {
+  padding-right: 60px;
+  animation: av-slide-left 700ms var(--ease-quart) both;
+}
+
+.av-spec-half--ai {
+  padding-left: 60px;
+  animation: av-slide-right 700ms var(--ease-quart) 150ms both;
+}
+
+.av-spec-kicker {
+  display: block;
+}
+
+.av-spec-label {
+  font-family: var(--font-display-en);
+  font-size: 68px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.av-spec-half--ai .av-spec-label {
+  color: var(--accent);
+}
+
+.av-spec-divider {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: av-rise 500ms var(--ease-quart) 300ms both;
+  opacity: 0;
+}
+
+.av-spec-line {
+  width: 1px;
+  height: 80px;
+  background: var(--rule);
+}
+
+.av-spec-vs {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.av-spectrum-sub {
+  position: absolute;
+  bottom: var(--stage-pad-x);
+  left: var(--stage-pad-x);
+  right: var(--stage-pad-x);
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-mute);
+  text-align: center;
+  margin: 0;
+  animation: av-rise 600ms var(--ease-quart) 600ms both;
+  opacity: 0;
+}
+
+/* ─────────────────────────────────────────
+   Step 1 — traditional automation
+───────────────────────────────────────── */
+.av-auto-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.av-auto-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  animation: av-rise 600ms var(--ease-quart) both;
+}
+
+.av-rule-badge {
+  padding: 6px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+
+.av-auto-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.av-auto-card {
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: av-pop 500ms var(--ease-overshoot) both;
+  border-top: 3px solid var(--rule);
+}
+
+.av-auto-verb {
+  font-family: var(--font-display-en);
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.av-auto-noun {
+  font-family: var(--font-body);
+  font-size: 19px;
+  color: var(--text-mute);
+  line-height: 1.4;
+}
+
+.av-auto-note {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-faint);
+  font-style: italic;
+  margin: 0;
+  animation: av-rise 500ms var(--ease-quart) 500ms both;
+  opacity: 0;
+}
+
+/* ─────────────────────────────────────────
+   Step 2 — advanced AI
+───────────────────────────────────────── */
+.av-ai-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.av-ai-kicker {
+  display: block;
+  animation: av-rise 500ms var(--ease-quart) both;
+}
+
+.av-ai-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.av-ai-cap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 36px 28px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+  animation: av-slide-left 550ms var(--ease-overshoot) both;
+  opacity: 0;
+}
+
+.av-ai-verb {
+  font-family: var(--font-display-en);
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+.av-ai-detail {
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--text-mute);
+  line-height: 1.4;
+}
+
+.av-data-types {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  animation: av-rise 500ms var(--ease-quart) 600ms both;
+  opacity: 0;
+}
+
+.av-data-pill {
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.av-data-pill--struct {
+  background: var(--surface-3);
+  color: var(--text-2);
+  border: 1px solid var(--rule);
+}
+
+.av-data-pill--unstruct {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  flex: 1;
+}
+
+.av-data-plus {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--text-faint);
+}
+
+/* ─────────────────────────────────────────
+   Step 3 — two questions (full-bleed split)
+───────────────────────────────────────── */
+.av-q-half {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 80px;
+  gap: 28px;
+}
+
+.av-q-half--auto {
+  background: var(--surface-3);
+  animation: av-slide-left 700ms var(--ease-quart) both;
+}
+
+.av-q-half--ai {
+  background: var(--accent-soft);
+  animation: av-slide-right 700ms var(--ease-quart) 150ms both;
+}
+
+.av-q-divider {
+  flex: 0 0 2px;
+  background: var(--rule);
+}
+
+.av-q-kicker {
+  display: block;
+}
+
+.av-q-text {
+  font-family: var(--font-display-en);
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.av-q-half--ai .av-q-text {
+  color: var(--text);
+}
+
+.av-q-text em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.av-q-half--auto .av-q-text em {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+}
+
+/* ─────────────────────────────────────────
+   Step 4 — output shift
+───────────────────────────────────────── */
+.av-output-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+}
+
+.av-output-kicker {
+  animation: av-rise 500ms var(--ease-quart) both;
+}
+
+.av-output-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.av-output-row {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  animation: av-rise 600ms var(--ease-quart) both;
+}
+
+.av-output-row--ai {
+  animation-delay: 200ms;
+}
+
+.av-output-src {
+  flex: 0 0 200px;
+  font-family: var(--font-display-en);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-mute);
+  letter-spacing: -0.02em;
+}
+
+.av-output-row--ai .av-output-src {
+  color: var(--accent);
+}
+
+.av-output-arrow {
+  font-size: 28px;
+  color: var(--text-faint);
+  flex-shrink: 0;
+}
+
+.av-output-arrow--ai {
+  color: var(--accent);
+}
+
+.av-output-results {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.av-output-chip {
+  padding: 12px 24px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text-2);
+  background: var(--surface-2);
+}
+
+.av-output-chip--ai {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ─────────────────────────────────────────
+   Step 5 — human role
+───────────────────────────────────────── */
+.av-roles-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.av-roles-kicker {
+  animation: av-rise 500ms var(--ease-quart) both;
+}
+
+.av-roles-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+
+.av-role-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: av-rise 650ms var(--ease-quart) both;
+}
+
+.av-role-side {
+  font-family: var(--font-display-en);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-mute);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.av-role-rule {
+  margin: 0;
+}
+
+.av-role-item {
+  font-family: var(--font-display-en);
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.av-roles-footer {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  animation: av-rise 600ms var(--ease-quart) 400ms both;
+  opacity: 0;
+}
+
+.av-footer-rule {
+  flex: 0 0 60px;
+}
+
+.av-footer-note {
+  font-family: var(--font-display-en);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--text-mute);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.av-footer-note em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ─────────────────────────────────────────
+   Step 6 — Gartner 59% stat
+───────────────────────────────────────── */
+.av-stat-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.av-stat-main {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  animation: av-rise 700ms var(--ease-quart) both;
+}
+
+.av-stat-num {
+  font-family: var(--hero-num-font);
+  font-weight: var(--hero-num-weight);
+  letter-spacing: var(--hero-num-track);
+  font-variant-numeric: tabular-nums;
+  font-size: 200px;
+  line-height: 0.9;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.av-stat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.av-stat-claim {
+  font-family: var(--font-display-en);
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.av-stat-source {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin: 0;
+}
+
+.av-stat-divider {
+  animation: av-bar-in 600ms var(--ease-expo) 300ms both;
+  transform-origin: left center;
+}
+
+.av-stat-pwc {
+  font-family: var(--font-body);
+  font-size: 22px;
+  color: var(--text-mute);
+  line-height: 1.6;
+  margin: 0;
+  animation: av-rise 600ms var(--ease-quart) 400ms both;
+  opacity: 0;
+}
+
+.av-stat-pwc strong {
+  color: var(--text);
+  font-weight: 700;
+}

@@ -1,0 +1,9 @@
+/* ─────────────────────────────────────────────────────────────────────
+ * fonts.css — self-hosted fonts for fully-offline rendering.
+ *
+ * The deck uses Plus Jakarta Sans (display + body) and JetBrains Mono
+ * (mono labels). Both are inlined as base64 woff2 in fonts-local.css so
+ * the offline HTML package renders identically with zero internet.
+ * Regenerate with: node scripts/bundle-fonts.mjs
+ * ───────────────────────────────────────────────────────────────────── */
+@import url("./fonts-local.css");

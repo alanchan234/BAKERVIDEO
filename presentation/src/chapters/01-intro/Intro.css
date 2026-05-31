@@ -1,0 +1,260 @@
+/* ── Intro chapter · CSS prefix: .it- ── */
+
+.it-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─────────────────────────────────────────
+   Shared keyframes
+───────────────────────────────────────── */
+@keyframes it-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes it-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes it-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ─────────────────────────────────────────
+   Step 0 — hook statement
+───────────────────────────────────────── */
+.it-hook {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+}
+
+.it-hook-muted {
+  font-family: var(--font-display-en);
+  font-size: 94px;
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--text-mute);
+  letter-spacing: -0.025em;
+  margin: 0 0 8px;
+  animation: it-rise 700ms var(--ease-quart) both;
+}
+
+.it-hook-punch {
+  font-family: var(--font-display-en);
+  font-size: 94px;
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--text);
+  letter-spacing: -0.025em;
+  margin: 0;
+  animation: it-rise 700ms var(--ease-quart) 200ms both;
+}
+
+.it-hook-punch em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.it-hook-bar {
+  margin-top: 40px;
+  height: 3px;
+  width: 360px;
+  background: var(--accent);
+  border-radius: 2px;
+  transform-origin: left center;
+  animation: it-bar-grow 900ms var(--ease-expo) 600ms both;
+}
+
+/* ─────────────────────────────────────────
+   Step 1 — speaker profile
+───────────────────────────────────────── */
+.it-speaker {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 110px;
+}
+
+.it-speaker-id {
+  flex: 0 0 auto;
+}
+
+.it-name {
+  font-family: var(--font-display-en);
+  font-size: 115px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: -0.04em;
+  margin: 10px 0 18px;
+  animation: it-rise 700ms var(--ease-quart) both;
+}
+
+.it-title {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  margin: 0;
+  animation: it-rise 600ms var(--ease-quart) 220ms both;
+}
+
+.it-domains {
+  flex: 0 0 580px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.it-domain {
+  padding: 20px 28px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  opacity: 0;
+  animation: it-slide-in 600ms var(--ease-overshoot) both;
+}
+
+.it-domain-label {
+  font-family: var(--font-display-en);
+  font-size: 25px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+/* ─────────────────────────────────────────
+   Step 2 — impact stats
+───────────────────────────────────────── */
+.it-stats {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+}
+
+.it-stats-kicker {
+  margin-bottom: 48px;
+}
+
+.it-stat-row {
+  display: flex;
+  gap: 44px;
+}
+
+.it-stat-card {
+  flex: 1;
+  padding: 56px 52px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: relative;
+  overflow: hidden;
+  animation: it-rise 700ms var(--ease-quart) both;
+}
+
+.it-stat-num {
+  font-family: var(--hero-num-font);
+  font-weight: var(--hero-num-weight);
+  letter-spacing: var(--hero-num-track);
+  font-variant-numeric: tabular-nums;
+  font-size: 120px;
+  line-height: 0.9;
+  color: var(--accent);
+}
+
+.it-stat-label {
+  font-family: var(--font-body);
+  font-size: 23px;
+  color: var(--text-mute);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.it-stat-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  animation: it-bar-grow 1200ms var(--ease-expo) 300ms both;
+}
+
+/* ─────────────────────────────────────────
+   Step 3 — credentials + promise
+───────────────────────────────────────── */
+.it-creds {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.it-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  animation: it-rise 600ms var(--ease-quart) both;
+}
+
+.it-badges--speaker {
+  margin-top: 28px;
+  animation-delay: 350ms;
+}
+
+.it-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 24px;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.it-promise-kicker {
+  margin-bottom: 20px;
+}
+
+.it-promise {
+  animation: it-rise 700ms var(--ease-quart) 220ms both;
+}
+
+.it-promise-text {
+  font-family: var(--font-display-en);
+  font-size: 86px;
+  font-weight: 800;
+  line-height: 1.22;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  margin: 0;
+}

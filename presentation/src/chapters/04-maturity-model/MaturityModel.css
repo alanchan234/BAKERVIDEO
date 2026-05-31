@@ -1,0 +1,486 @@
+/* ── MaturityModel chapter · CSS prefix: .mm- ── */
+
+.mm-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─────────────────────────────────────────
+   Shared keyframes
+───────────────────────────────────────── */
+@keyframes mm-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mm-bar-up {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+@keyframes mm-slide-in {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ─────────────────────────────────────────
+   Step 0 — staircase overview
+───────────────────────────────────────── */
+.mm-stairs-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.mm-stairs-kicker {
+  font-size: 30px;
+  font-weight: 700;
+  animation: mm-rise 500ms var(--ease-quart) both;
+}
+
+.mm-stairs {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.mm-stair {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14px 16px;
+  border-radius: 6px 6px 0 0;
+  transform-origin: bottom center;
+  animation: mm-bar-up 500ms var(--ease-expo) both;
+  opacity: 0;
+}
+
+.mm-stair--manual {
+  background: var(--surface-3);
+  border: 1px solid var(--rule);
+  border-bottom: none;
+}
+
+.mm-stair--data {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-bottom: none;
+}
+
+.mm-stair--ai {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-bottom: none;
+}
+
+.mm-stair-num {
+  font-family: var(--hero-num-font);
+  font-weight: var(--hero-num-weight);
+  font-size: 32px;
+  line-height: 1;
+  color: var(--text-mute);
+}
+
+.mm-stair--ai .mm-stair-num {
+  color: var(--surface);
+}
+
+.mm-stair-label {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-mute);
+  line-height: 1.3;
+  margin-top: 6px;
+}
+
+.mm-stair--data .mm-stair-label {
+  color: var(--accent);
+}
+
+.mm-stair--ai .mm-stair-label {
+  color: var(--surface);
+}
+
+.mm-stairs-note {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin: 0;
+  animation: mm-rise 500ms var(--ease-quart) 200ms both;
+  opacity: 0;
+}
+
+/* ─────────────────────────────────────────
+   Steps 1–8 — persistent staircase + detail
+───────────────────────────────────────── */
+.mm-persist-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: stretch;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  gap: 72px;
+}
+
+/* left column: compact staircase */
+.mm-persist-stairs {
+  flex: 0 0 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: flex-end;
+}
+
+.mm-cs-heading {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.mm-cs-note {
+  font-size: 21px;
+  animation-delay: 100ms;
+}
+
+.mm-cs-group {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.mm-cs-kicker {
+  flex-shrink: 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  letter-spacing: 0.18em;
+}
+
+.mm-compact-stairs {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.mm-cs-bar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 8px 4px;
+  border-radius: 4px 4px 0 0;
+  transition: height 400ms var(--ease-quart), opacity 300ms var(--ease-quart);
+}
+
+.mm-cs-bar--manual   { background: var(--surface-3); border: 1px solid var(--rule); border-bottom: none; opacity: 0.5; }
+.mm-cs-bar--data     { background: var(--accent-soft); border: 1px solid var(--accent); border-bottom: none; opacity: 0.5; }
+.mm-cs-bar--ai       { background: var(--accent); border: 1px solid var(--accent); border-bottom: none; opacity: 0.5; }
+
+.mm-cs-bar--active   { opacity: 1; box-shadow: 0 0 0 2px var(--accent), 0 4px 16px var(--accent-glow); }
+.mm-cs-bar--done     { opacity: 0.75; }
+.mm-cs-bar--warn     { background: var(--color-warning); border-color: var(--color-warning); opacity: 1; }
+
+.mm-cs-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+}
+
+.mm-cs-bar--ai .mm-cs-num       { color: var(--surface); }
+.mm-cs-bar--active .mm-cs-num   { color: var(--accent); }
+.mm-cs-bar--ai.mm-cs-bar--active .mm-cs-num { color: var(--surface); }
+.mm-cs-bar--warn .mm-cs-num     { color: var(--surface); }
+
+/* right column: level detail */
+.mm-persist-detail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  animation: mm-slide-in 500ms var(--ease-overshoot) both;
+}
+
+.mm-persist-detail--warn {
+  animation: mm-rise 600ms var(--ease-quart) both;
+  gap: 28px;
+}
+
+.mm-detail-num {
+  font-family: var(--hero-num-font);
+  font-weight: var(--hero-num-weight);
+  letter-spacing: var(--hero-num-track);
+  font-size: 120px;
+  line-height: 0.85;
+  color: var(--accent);
+}
+
+.mm-detail-stage {
+  font-family: var(--font-display-en);
+  font-size: 60px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.mm-detail-rule {
+  margin: 0;
+}
+
+.mm-detail-tools {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+.mm-detail-example {
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--text-mute);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ─────────────────────────────────────────
+   Steps 1–7 — progressive ladder (legacy, unused)
+───────────────────────────────────────── */
+.mm-ladder {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mm-rung {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 20px;
+  border-radius: 8px;
+  transition: none;
+}
+
+/* done: compact, muted */
+.mm-rung--done {
+  opacity: 0.45;
+}
+
+.mm-rung--done .mm-rung-stage {
+  font-size: 18px;
+  color: var(--text-mute);
+}
+
+/* active: expanded, highlighted */
+.mm-rung--active {
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  padding: 20px 20px 20px 20px;
+  animation: mm-slide-in 500ms var(--ease-overshoot) both;
+}
+
+/* future: very faint */
+.mm-rung--future {
+  opacity: 0.22;
+}
+
+.mm-rung--future .mm-rung-stage {
+  font-size: 18px;
+  color: var(--text-mute);
+}
+
+.mm-rung-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 48px;
+}
+
+.mm-rung-num {
+  font-family: var(--hero-num-font);
+  font-weight: var(--hero-num-weight);
+  font-size: 26px;
+  line-height: 1;
+  color: var(--text-faint);
+}
+
+.mm-rung--active .mm-rung-num {
+  font-size: 40px;
+  color: var(--accent);
+}
+
+.mm-rung--done .mm-rung-num {
+  font-size: 22px;
+}
+
+.mm-done-mark {
+  font-size: 14px;
+  color: var(--color-positive);
+  font-weight: 700;
+}
+
+.mm-rung-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mm-rung-stage {
+  font-family: var(--font-display-en);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+
+.mm-rung--active .mm-rung-stage {
+  font-size: 32px;
+  color: var(--text);
+}
+
+.mm-rung-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mm-rung-tools {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.mm-rung-example {
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--text-mute);
+}
+
+.mm-zone-tag {
+  flex: 0 0 auto;
+  padding: 5px 14px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mm-zone-tag--detail {
+  font-size: 22px;
+  align-self: flex-start;
+  padding: 6px 18px;
+}
+
+.mm-zone-tag--manual {
+  background: var(--surface-3);
+  color: var(--text-mute);
+  border: 1px solid var(--rule);
+}
+
+.mm-zone-tag--data {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.mm-zone-tag--ai {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+/* ─────────────────────────────────────────
+   Step 8 — warning / trap
+───────────────────────────────────────── */
+.mm-warning {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  animation: mm-rise 700ms var(--ease-quart) both;
+}
+
+.mm-warn-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 20px;
+  border-radius: 4px;
+  background: var(--color-warning);
+  color: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  align-self: flex-start;
+}
+
+.mm-warn-head {
+  font-family: var(--font-display-en);
+  font-size: 72px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.mm-warn-rule {
+  margin: 0;
+}
+
+.mm-warn-body {
+  font-family: var(--font-display-en);
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--text-mute);
+  line-height: 1.5;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.mm-warn-body em {
+  font-style: italic;
+  color: var(--color-warning);
+  font-weight: 700;
+}
+
+.mm-warn-close {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.mm-warn-accent {
+  flex: 0 0 60px;
+}
+
+.mm-warn-close-text {
+  font-family: var(--font-display-en);
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+  margin: 0;
+}

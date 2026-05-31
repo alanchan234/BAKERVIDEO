@@ -1,0 +1,244 @@
+/* ── CommonFailures chapter · CSS prefix: .cf- ── */
+
+.cf-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes cf-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes cf-slide-in {
+  from { opacity: 0; transform: translateX(-22px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes cf-pop {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.cf-kicker { margin-bottom: 0; }
+
+/* ── Step 0 — framing ── */
+.cf-intro {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.cf-intro-head {
+  font-family: var(--font-display-en);
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin: 0;
+  animation: cf-rise 700ms var(--ease-quart) both;
+}
+.cf-intro-head em { font-style: italic; color: var(--color-warning); }
+.cf-intro-reasons {
+  display: flex;
+  gap: 16px;
+}
+.cf-reason {
+  flex: 1;
+  padding: 28px 20px;
+  background: var(--surface-3);
+  border-top: 3px solid var(--color-warning);
+  border-radius: 0 0 8px 8px;
+  text-align: center;
+  opacity: 0;
+  animation: cf-pop 450ms var(--ease-overshoot) both;
+}
+.cf-reason-text {
+  font-family: var(--font-display-en);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+.cf-intro-sub {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-mute);
+  margin: 0;
+  animation: cf-rise 600ms var(--ease-quart) 600ms both;
+  opacity: 0;
+}
+
+/* ── Steps 1–9 — ledger + detail ── */
+.cf-detail-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: stretch;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  gap: 64px;
+}
+
+/* left: persistent ledger */
+.cf-ledger {
+  flex: 0 0 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  justify-content: center;
+}
+.cf-ledger-kicker { margin-bottom: 4px; }
+.cf-ledger-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cf-ledger-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 9px 14px;
+  border-radius: 6px;
+  opacity: 0.3;
+}
+.cf-ledger-item--done { opacity: 0.55; }
+.cf-ledger-item--active {
+  opacity: 1;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+}
+.cf-ledger-num {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-faint);
+  flex: 0 0 28px;
+}
+.cf-ledger-item--active .cf-ledger-num { color: var(--accent); }
+.cf-ledger-short {
+  font-family: var(--font-display-en);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text-mute);
+  letter-spacing: -0.01em;
+}
+.cf-ledger-item--active .cf-ledger-short { color: var(--text); }
+
+/* right: active failure detail */
+.cf-detail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  animation: cf-slide-in 500ms var(--ease-overshoot) both;
+}
+.cf-detail-num {
+  font-family: var(--hero-num-font);
+  font-weight: var(--hero-num-weight);
+  font-size: 96px;
+  line-height: 0.85;
+  color: var(--color-warning);
+  letter-spacing: var(--hero-num-track);
+}
+.cf-detail-short {
+  font-family: var(--font-display-en);
+  font-size: 52px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0;
+}
+.cf-detail-happens,
+.cf-detail-avoid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 28px;
+  border-radius: 10px;
+}
+.cf-detail-happens {
+  background: var(--surface-3);
+  border-left: 3px solid var(--color-warning);
+}
+.cf-detail-avoid {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+}
+.cf-happens-tag,
+.cf-avoid-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.cf-happens-tag { color: var(--color-warning); }
+.cf-avoid-tag { color: var(--accent); }
+.cf-happens-text,
+.cf-avoid-text {
+  font-family: var(--font-display-en);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+.cf-detail-cite {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-style: italic;
+  color: var(--text-mute);
+  line-height: 1.5;
+  margin: 4px 0 0;
+}
+
+/* ── Step 10 — closing ── */
+.cf-closing {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  animation: cf-rise 700ms var(--ease-quart) both;
+}
+.cf-closing-head {
+  font-family: var(--font-display-en);
+  font-size: 88px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin: 0;
+}
+.cf-closing-head em { font-style: italic; color: var(--color-warning); }
+.cf-closing-points {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.cf-closing-point {
+  display: flex;
+  align-items: baseline;
+  gap: 28px;
+}
+.cf-closing-num {
+  font-family: var(--hero-num-font);
+  font-weight: var(--hero-num-weight);
+  font-size: 40px;
+  line-height: 1;
+  color: var(--accent);
+  letter-spacing: var(--hero-num-track);
+  flex: 0 0 64px;
+}
+.cf-closing-text {
+  font-family: var(--font-display-en);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}

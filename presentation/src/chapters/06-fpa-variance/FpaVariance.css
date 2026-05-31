@@ -1,0 +1,458 @@
+/* ── FpaVariance chapter · CSS prefix: .fv- ── */
+
+.fv-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─────────────────────────────────────────
+   Shared keyframes
+───────────────────────────────────────── */
+@keyframes fv-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fv-slide-in {
+  from { opacity: 0; transform: translateX(-22px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fv-pop {
+  from { opacity: 0; transform: scale(0.93); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fv-mark-in {
+  from { opacity: 0; transform: scale(0) rotate(-90deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.fv-kicker {
+  margin-bottom: 0;
+}
+
+/* ─────────────────────────────────────────
+   Step 0 — intro / problem framing
+───────────────────────────────────────── */
+.fv-intro {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.fv-intro-head {
+  font-family: var(--font-display-en);
+  font-size: 66px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin: 0;
+  animation: fv-rise 700ms var(--ease-quart) both;
+}
+
+.fv-intro-head em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.fv-intro-split {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  animation: fv-rise 700ms var(--ease-quart) 250ms both;
+  opacity: 0;
+}
+
+.fv-intro-have,
+.fv-intro-need {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px 40px;
+}
+
+.fv-intro-have { background: var(--surface-3); border-radius: 8px 0 0 8px; }
+.fv-intro-need { background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+
+.fv-intro-divider { flex: 0 0 2px; background: var(--rule); }
+
+.fv-intro-tag {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.fv-intro-tag--done { color: var(--text-mute); }
+.fv-intro-tag--cost { color: var(--accent); }
+
+.fv-intro-state {
+  font-family: var(--font-display-en);
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.fv-intro-state--cost { color: var(--accent); }
+
+/* ─────────────────────────────────────────
+   Step 1 — challenges
+───────────────────────────────────────── */
+.fv-challenges-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.fv-challenges {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.fv-challenge {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--rule);
+  opacity: 0;
+  animation: fv-slide-in 500ms var(--ease-quart) both;
+}
+
+.fv-challenge:first-child { border-top: 1px solid var(--rule); }
+
+.fv-challenge-idx {
+  font-family: var(--hero-num-font);
+  font-weight: var(--hero-num-weight);
+  font-size: 44px;
+  line-height: 1;
+  color: var(--color-warning);
+  letter-spacing: var(--hero-num-track);
+  flex: 0 0 80px;
+}
+
+.fv-challenge-label {
+  font-family: var(--font-display-en);
+  font-size: 38px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+/* ─────────────────────────────────────────
+   Step 2 — AI capabilities grid
+───────────────────────────────────────── */
+.fv-caps-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.fv-caps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.fv-cap-card {
+  padding: 32px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-left: 3px solid var(--accent);
+  animation: fv-pop 480ms var(--ease-overshoot) both;
+}
+
+.fv-cap-label {
+  font-family: var(--font-display-en);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.015em;
+}
+
+.fv-cap-detail {
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--text-mute);
+  line-height: 1.45;
+}
+
+/* ─────────────────────────────────────────
+   Step 3 — example output card
+───────────────────────────────────────── */
+.fv-output-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.fv-output-card {
+  padding: 52px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  animation: fv-pop 600ms var(--ease-overshoot) both;
+}
+
+.fv-output-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+}
+
+.fv-output-name {
+  font-family: var(--font-display-en);
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--text-mute);
+  letter-spacing: -0.015em;
+}
+
+.fv-output-delta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.fv-output-arrow {
+  font-size: 36px;
+  color: var(--color-warning);
+}
+
+.fv-output-num {
+  font-family: var(--hero-num-font);
+  font-weight: var(--hero-num-weight);
+  font-size: 100px;
+  line-height: 0.9;
+  color: var(--color-warning);
+  letter-spacing: var(--hero-num-track);
+}
+
+.fv-output-unit {
+  font-family: var(--font-display-en);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--color-warning);
+}
+
+.fv-output-vs {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.fv-output-rule { margin: 0; }
+
+.fv-output-drivers {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fv-drivers-label,
+.fv-largest-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.fv-driver-list {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.fv-driver {
+  padding: 10px 20px;
+  background: var(--surface-3);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.fv-output-largest {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fv-largest-val {
+  font-family: var(--font-display-en);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+
+/* ─────────────────────────────────────────
+   Step 4 — AI / human split
+───────────────────────────────────────── */
+.fv-split-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.fv-split {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.fv-split-col {
+  flex: 1;
+  padding: 44px 40px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fv-split-col--ai {
+  background: var(--surface-3);
+  animation: fv-slide-in 600ms var(--ease-quart) both;
+}
+
+.fv-split-col--human {
+  background: var(--accent-soft);
+  animation: fv-rise 600ms var(--ease-quart) 250ms both;
+  opacity: 0;
+}
+
+.fv-split-role {
+  font-family: var(--font-display-en);
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--text-mute);
+  letter-spacing: -0.03em;
+}
+
+.fv-split-role--human { color: var(--accent); }
+
+.fv-split-rule { margin: 0; }
+
+.fv-split-task {
+  font-family: var(--font-display-en);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.fv-split-sub {
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--text-mute);
+  line-height: 1.45;
+}
+
+.fv-split-arrow {
+  font-size: 36px;
+  color: var(--accent);
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+.fv-split-foot {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  text-align: center;
+  margin: 0;
+  animation: fv-rise 600ms var(--ease-quart) 450ms both;
+  opacity: 0;
+}
+
+/* ─────────────────────────────────────────
+   Step 5 — benefits
+───────────────────────────────────────── */
+.fv-benefits-wrap {
+  padding: 0 var(--stage-pad-x);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.fv-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.fv-benefit-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  opacity: 0;
+  animation: fv-rise 500ms var(--ease-quart) both;
+}
+
+.fv-benefit-mark {
+  flex: 0 0 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-positive);
+  color: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display-en);
+  font-size: 28px;
+  font-weight: 800;
+  animation: fv-mark-in 400ms var(--ease-overshoot) both;
+}
+
+.fv-benefit-text {
+  font-family: var(--font-display-en);
+  font-size: 31px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+
+.fv-benefits-foot {
+  font-family: var(--font-display-en);
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--text-mute);
+  letter-spacing: -0.01em;
+  margin: 0;
+  animation: fv-rise 600ms var(--ease-quart) 600ms both;
+  opacity: 0;
+}
+
+.fv-benefits-foot em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 700;
+}
