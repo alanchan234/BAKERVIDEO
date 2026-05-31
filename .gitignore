@@ -3,7 +3,6 @@
 
 # Node / Vite (presentation app)
 node_modules/
-dist/
 dist-ssr/
 *.local
 
